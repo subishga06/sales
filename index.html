@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX — Smart Fitness Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+<!-- ── HEADER ── -->
+<header>
+  <a href="#" class="logo"><span class="logo-dot"></span>APEX</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#specs">Specs</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#signup" class="nav-cta">Order Now</a>
+  </nav>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+ 
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#features" class="mobile-link">Features</a>
+  <a href="#specs" class="mobile-link">Specs</a>
+  <a href="#pricing" class="mobile-link">Pricing</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#signup" class="nav-cta mobile-link">Order Now</a>
+</div>
+ 
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Now Available — Gen 3</div>
+    <h1>TRAIN<br><span class="stroke">SMARTER</span><br><span class="accent">LIVE BOLD</span></h1>
+    <p class="hero-sub">The APEX Watch isn't just a timepiece — it's your performance co-pilot. Advanced biometrics, 14-day battery, built for athletes who refuse to settle.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Get APEX Watch →</a>
+      <a href="#features" class="btn-ghost">Explore Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>14D</strong>
+        <span>Battery Life</span>
+      </div>
+      <div class="hero-stat">
+        <strong>50M</strong>
+        <span>Water Resist</span>
+      </div>
+      <div class="hero-stat">
+        <strong>98%</strong>
+        <span>HR Accuracy</span>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="hero-visual">
+    <div class="watch-ring"></div>
+    <div class="watch-ring"></div>
+    <div class="watch-ring"></div>
+ 
+    <div style="position:relative;">
+      <div class="watch-strap top"></div>
+      <div class="watch-body">
+        <div class="watch-btn"></div>
+        <div class="watch-screen">
+          <div class="watch-time" id="watchTime">09:41</div>
+          <div class="watch-date">WED · MAY 13</div>
+          <div class="watch-metrics">
+            <div class="w-metric">
+              <div class="w-metric-val">♥ 72</div>
+              <div class="w-metric-label">BPM</div>
+            </div>
+            <div class="w-metric">
+              <div class="w-metric-val">98%</div>
+              <div class="w-metric-label">SpO₂</div>
+            </div>
+          </div>
+          <div class="hrm">
+            <svg width="310" height="24" viewBox="0 0 310 24" fill="none">
+              <polyline points="0,12 20,12 28,4 34,20 40,8 46,16 52,12 80,12 88,4 94,20 100,8 106,16 112,12 140,12 148,4 154,20 160,8 166,16 172,12 200,12 208,4 214,20 220,8 226,16 232,12 260,12 268,4 274,20 280,8 286,16 292,12 310,12" stroke="#00FFB2" stroke-width="1.5" fill="none" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="watch-strap bottom"></div>
+    </div>
+ 
+    <div class="float-badge badge-steps">
+      <span class="icon">🏃</span>
+      <div><strong>8,432</strong><span>Steps today</span></div>
+    </div>
+    <div class="float-badge badge-cal">
+      <span class="icon">🔥</span>
+      <div><strong>642 kcal</strong><span>Burned</span></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="features-header">
+    <div class="section-label">What's Inside</div>
+    <h2>BUILT FOR PEAK PERFORMANCE</h2>
+    <p>Six precision sensors working in harmony to give you insights that actually matter.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon">❤️</div>
+      <h3>CONTINUOUS HR MONITOR</h3>
+      <p>Medical-grade optical sensor tracks heart rate 24/7. Detects irregularities and alerts you before symptoms appear.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">💧</div>
+      <h3>HYDRATION TRACKER</h3>
+      <p>Real-time hydration index via bioimpedance sensing. Get personalized drink reminders based on sweat rate and exertion.</p>
+      <span class="feat-badge">New</span>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🛰️</div>
+      <h3>DUAL-BAND GPS</h3>
+      <p>L1+L5 GPS for centimeter-level accuracy in canyons, tunnels, and urban forests. Never lose your route again.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🧠</div>
+      <h3>RECOVERY AI</h3>
+      <p>Learns your sleep patterns, HRV, and stress data to recommend optimal training loads with personalized weekly plans.</p>
+      <span class="feat-badge">AI</span>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🩸</div>
+      <h3>BLOOD OXYGEN SpO₂</h3>
+      <p>Continuous blood-oxygen monitoring with altitude acclimatization support. Indispensable for mountaineers and travelers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">⚡</div>
+      <h3>14-DAY BATTERY</h3>
+      <p>5nm processor maximizes efficiency. 14 days normal use, 60 hours GPS. Charged fully in 90 minutes via magnetic dock.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── SPECS TABS ── -->
+<section id="specs">
+  <div class="section-label">Deep Dive</div>
+  <h2>TECHNICAL SPECIFICATIONS</h2>
+  <div class="tabs-wrapper" style="margin-top:2.5rem;">
+    <div class="tabs-header">
+      <button class="tab-btn active" data-tab="hardware">Hardware</button>
+      <button class="tab-btn" data-tab="sensors">Sensors</button>
+      <button class="tab-btn" data-tab="connectivity">Connectivity</button>
+      <button class="tab-btn" data-tab="battery">Battery</button>
+    </div>
+ 
+    <div class="tab-panel active" id="tab-hardware">
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-key">Display</span><span class="spec-val">1.4" AMOLED 454×454</span></div>
+        <div class="spec-item"><span class="spec-key">Case Material</span><span class="spec-val">Titanium Grade 5</span></div>
+        <div class="spec-item"><span class="spec-key">Glass</span><span class="spec-val">Sapphire Crystal</span></div>
+        <div class="spec-item"><span class="spec-key">Weight</span><span class="spec-val">47g (without strap)</span></div>
+        <div class="spec-item"><span class="spec-key">Water Resistance</span><span class="spec-val">5ATM + IP68</span></div>
+        <div class="spec-item"><span class="spec-key">Processor</span><span class="spec-val">5nm Dual-Core 200MHz</span></div>
+      </div>
+    </div>
+ 
+    <div class="tab-panel" id="tab-sensors">
+      <div class="sensor-list">
+        <span class="sensor-tag">Optical HR (PPG)</span>
+        <span class="sensor-tag">SpO₂ Sensor</span>
+        <span class="sensor-tag">ECG Electrode</span>
+        <span class="sensor-tag">Skin Temp</span>
+        <span class="sensor-tag">Bioimpedance</span>
+        <span class="sensor-tag">6-axis IMU</span>
+        <span class="sensor-tag">Barometric Alt.</span>
+        <span class="sensor-tag">Ambient Light</span>
+        <span class="sensor-tag">HRV Analysis</span>
+        <span class="sensor-tag">Stress Index</span>
+        <span class="sensor-tag">Galvanic Skin</span>
+        <span class="sensor-tag">UV Index</span>
+      </div>
+    </div>
+ 
+    <div class="tab-panel" id="tab-connectivity">
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-key">GPS</span><span class="spec-val">L1+L5 Dual-Band</span></div>
+        <div class="spec-item"><span class="spec-key">Bluetooth</span><span class="spec-val">5.3 BLE</span></div>
+        <div class="spec-item"><span class="spec-key">Wi-Fi</span><span class="spec-val">802.11 b/g/n</span></div>
+        <div class="spec-item"><span class="spec-key">NFC</span><span class="spec-val">Yes (Payments)</span></div>
+        <div class="spec-item"><span class="spec-key">Satellite</span><span class="spec-val">GPS, GLONASS, Galileo</span></div>
+        <div class="spec-item"><span class="spec-key">Compatibility</span><span class="spec-val">iOS 15+ / Android 10+</span></div>
+      </div>
+    </div>
+ 
+    <div class="tab-panel" id="tab-battery">
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-key">Capacity</span><span class="spec-val">580 mAh</span></div>
+        <div class="spec-item"><span class="spec-key">Normal Use</span><span class="spec-val">14 days</span></div>
+        <div class="spec-item"><span class="spec-key">GPS Active</span><span class="spec-val">60 hours</span></div>
+        <div class="spec-item"><span class="spec-key">Ultra Endurance</span><span class="spec-val">45 days</span></div>
+      </div>
+      <div class="battery-bar" style="margin-top:2rem;">
+        <div class="bbar-label"><span>Charge Level (Demo)</span><span>86%</span></div>
+        <div class="bbar-track"><div class="bbar-fill" style="width:86%;"></div></div>
+      </div>
+      <div class="battery-bar">
+        <div class="bbar-label"><span>Full Charge Time</span><span>90 min</span></div>
+        <div class="bbar-track"><div class="bbar-fill" style="width:45%; background: linear-gradient(90deg,#FF4D6D,#ff8c69);box-shadow:0 0 12px rgba(255,77,109,0.4);"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── PRICING ── -->
+<section id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2>CHOOSE YOUR APEX</h2>
+  <div class="pricing-grid">
+    <!-- Lite -->
+    <div class="plan-card">
+      <div class="plan-name">Apex Lite</div>
+      <div class="plan-price">
+        <span class="currency">$</span>
+        <span class="amount">199</span>
+      </div>
+      <div class="plan-sub">One-time purchase</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Continuous HR & SpO₂</li>
+        <li>Single-band GPS</li>
+        <li>7-day battery life</li>
+        <li>Sleep tracking</li>
+        <li>Aluminum case</li>
+        <li>Standard App (free)</li>
+        <li class="cross">ECG & HRV Analysis</li>
+        <li class="cross">Recovery AI Coach</li>
+        <li class="cross">Dual-band GPS</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline">Get Lite</button>
+    </div>
+ 
+    <!-- Pro — Featured -->
+    <div class="plan-card featured">
+      <span class="plan-featured-badge">Most Popular</span>
+      <div class="plan-name">Apex Pro</div>
+      <div class="plan-price">
+        <span class="currency">$</span>
+        <span class="amount">349</span>
+      </div>
+      <div class="plan-sub">One-time + $4.99/mo app</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Lite</li>
+        <li>Dual-band L1+L5 GPS</li>
+        <li>14-day battery life</li>
+        <li>ECG & HRV Analysis</li>
+        <li>Titanium case</li>
+        <li>Recovery AI Coach</li>
+        <li>Sapphire crystal glass</li>
+        <li class="cross">Team dashboard</li>
+      </ul>
+      <button class="btn-plan btn-plan-solid">Get Pro</button>
+    </div>
+ 
+    <!-- Elite -->
+    <div class="plan-card">
+      <div class="plan-name">Apex Elite</div>
+      <div class="plan-price">
+        <span class="currency">$</span>
+        <span class="amount">499</span>
+      </div>
+      <div class="plan-sub">One-time + $9.99/mo app</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>Team & coach dashboard</li>
+        <li>45-day ultra endurance</li>
+        <li>Priority concierge support</li>
+        <li>Annual health report PDF</li>
+        <li>Custom engraving</li>
+        <li>3-year warranty</li>
+        <li>Early feature access</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline">Get Elite</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label">Reviews</div>
+    <h2>WORN BY CHAMPIONS</h2>
+  </div>
+  <div class="testimonials-slider">
+    <div style="overflow: hidden;">
+      <div class="slider-track" id="sliderTrack">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Switched from a competitor after 4 years. The dual-band GPS accuracy in mountain trails is genuinely unmatched. My Strava segments have never been more precise."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:rgba(0,255,178,0.12);color:var(--accent);">SM</div>
+            <div>
+              <div class="testi-name">Sarah M.</div>
+              <div class="testi-role">Ultra Trail Runner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The Recovery AI literally told me not to do a hard session two days before my triathlon. I listened. PR'd by 4 minutes. This watch pays for itself."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:rgba(255,77,109,0.12);color:var(--accent2);">JK</div>
+            <div>
+              <div class="testi-name">James K.</div>
+              <div class="testi-role">Ironman Triathlete</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Battery is the real deal. I do 3-week expeditions. The 45-day ultra endurance mode with breadcrumb GPS has been a complete game changer for remote navigation."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:rgba(0,212,255,0.12);color:#00d4ff;">AL</div>
+            <div>
+              <div class="testi-name">Amara L.</div>
+              <div class="testi-role">Mountaineer & Guide</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★☆</div>
+          <p class="testi-text">"Bought the Lite as a 'try before upgrade' and ended up upgrading in 2 weeks. The ECG feature detected an irregular rhythm my doctor confirmed. Worth every penny."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:rgba(255,200,0,0.12);color:#FFC800;">DT</div>
+            <div>
+              <div class="testi-name">David T.</div>
+              <div class="testi-role">Cyclist & Cardiologist</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"As a swim coach I needed something that could keep up in the pool. APEX handles open-water and lap swimming equally well. The HRV data has transformed my training blocks."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:rgba(0,255,178,0.08);color:var(--accent);">NR</div>
+            <div>
+              <div class="testi-name">Nina R.</div>
+              <div class="testi-role">Olympic Swimming Coach</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn">←</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" id="nextBtn">→</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── SIGNUP ── -->
+<section id="signup">
+  <div class="signup-inner">
+    <div class="section-label" style="justify-content:center;">Stay in the Loop</div>
+    <h2>GET EARLY ACCESS</h2>
+    <p>Join 40,000+ athletes. Be first to know about drops, updates, and exclusive pre-order pricing.</p>
+    <div id="signupFormWrap">
+      <div class="signup-form">
+        <div class="input-wrap">
+          <input type="email" id="emailInput" placeholder="your@email.com" autocomplete="email">
+          <span class="form-error" id="formError">Please enter a valid email address</span>
+        </div>
+        <button type="submit" id="signupBtn">Notify Me</button>
+      </div>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <span>✓</span> You're on the list! We'll be in touch.
+    </div>
+    <p class="signup-fine">No spam. Unsubscribe anytime. Promise.</p>
+  </div>
+</section>
+ 
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo"><span class="logo-dot"></span>APEX</a>
+      <p>The world's most advanced fitness intelligence system, worn on your wrist. Built for those who refuse to accept limits.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#specs">Specifications</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">App Download</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About APEX</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 APEX Technologies. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-link" title="Twitter">𝕏</a>
+      <a href="#" class="social-link" title="Instagram">IG</a>
+      <a href="#" class="social-link" title="YouTube">YT</a>
+      <a href="#" class="social-link" title="Strava">ST</a>
+    </div>
+  </div>
+</footer>
+ 
+<script src="script.js"></script>
+ 
+</body>
+</html>
+ 
