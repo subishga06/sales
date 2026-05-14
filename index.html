@@ -3,438 +3,852 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APEX — Smart Fitness Watch</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<title>RADO — Precision Engineered Timepiece</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8FF00;
+  --gold-light: #DEFF55;
+  --gold-dim: rgba(200,255,0,0.18);
+  --gold-ghost: rgba(200,255,0,0.06);
+  --onyx: #080808;
+  --onyx-2: #0F0F0F;
+  --onyx-3: #161616;
+  --onyx-4: #1E1E1E;
+  --onyx-5: #272727;
+  --platinum: #E8E4DC;
+  --platinum-dim: rgba(232,228,220,0.45);
+  --platinum-faint: rgba(232,228,220,0.12);
+  --platinum-ghost: rgba(232,228,220,0.05);
+  --crimson: #C0392B;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-sans: 'Space Grotesk', sans-serif;
+  --f-mono: 'Space Mono', monospace;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--onyx);color:var(--platinum);font-family:var(--f-sans);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,background 0.2s}
+#cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.12s,width 0.2s,height 0.2s,opacity 0.2s}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:997;opacity:0.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 60px;height:70px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(8,8,8,0.95),transparent);border-bottom:1px solid var(--platinum-ghost)}
+.nav-logo{font-family:var(--f-serif);font-size:1.8rem;font-weight:300;letter-spacing:0.32em;color:var(--platinum);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--platinum-dim);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-action{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 22px;cursor:none;transition:background 0.25s,color 0.25s}
+.nav-action:hover{background:var(--gold);color:var(--onyx)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--platinum);transition:transform 0.3s,opacity 0.3s}
+
+/* HERO — SPLIT SCREEN */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:70px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 60px;position:relative;border-right:1px solid var(--platinum-ghost)}
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;background:var(--onyx-2);overflow:visible}
+
+/* Decorative grid lines */
+.hero-right::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--platinum-ghost) 1px,transparent 1px),linear-gradient(90deg,var(--platinum-ghost) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+.hero-kicker{font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;display:flex;align-items:center;gap:14px}
+.hero-kicker::before{content:'';width:40px;height:1px;background:var(--gold);flex-shrink:0}
+
+.hero-title{font-family:var(--f-serif);font-size:clamp(4rem,6vw,7rem);font-weight:300;line-height:0.92;letter-spacing:-0.02em;margin-bottom:32px}
+.hero-title em{display:block;font-style:italic;color:var(--gold-light)}
+.hero-title strong{display:block;font-weight:600;-webkit-text-stroke:1px var(--platinum);color:transparent}
+
+.hero-desc{font-size:0.88rem;color:var(--platinum-dim);line-height:1.9;max-width:340px;margin-bottom:48px;font-style:italic}
+
+.hero-cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--onyx);padding:14px 32px;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;font-family:var(--f-mono);font-weight:700;cursor:none;border:none;transition:background 0.2s,transform 0.2s}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--platinum);padding:14px 32px;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;font-family:var(--f-mono);border:1px solid var(--platinum-faint);cursor:none;transition:border-color 0.2s,color 0.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-meta{margin-top:60px;padding-top:32px;border-top:1px solid var(--platinum-ghost);display:flex;gap:40px}
+.hero-meta-item strong{font-family:var(--f-serif);font-size:2.4rem;font-weight:300;color:var(--platinum);display:block;line-height:1}
+.hero-meta-item span{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--platinum-dim);font-family:var(--f-mono)}
+
+/* ── WATCH SCENE — fully visible ── */
+.watch-scene{
+  position:relative;
+  width:380px;
+  height:520px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+}
+
+/* Orbital rings */
+.watch-ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(200,255,0,0.15);
+  pointer-events:none;
+}
+.watch-ring.r1{width:280px;height:280px;border-style:dotted;animation:ring-cw 20s linear infinite}
+.watch-ring.r2{width:360px;height:360px;border-color:rgba(200,255,0,0.07);animation:ring-ccw 32s linear infinite}
+@keyframes ring-cw{to{transform:rotate(360deg)}}
+@keyframes ring-ccw{to{transform:rotate(-360deg)}}
+
+/* Whole watch wrapper — floats as one unit including straps */
+.watch-assembly{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:float-watch 6s ease-in-out infinite;
+}
+@keyframes float-watch{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+.watch-outer{
+  position:relative;
+  width:190px;
+  height:230px;
+  background:radial-gradient(circle at 35% 30%,var(--onyx-4),var(--onyx));
+  border-radius:44px;
+  border:1.5px solid rgba(200,255,0,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 40px rgba(200,255,0,0.08),inset 0 1px 0 rgba(200,255,0,0.2);
+  overflow:visible;
+  z-index:2;
+}
+
+/* Straps — flex siblings of watch-outer, never clipped */
+.watch-strap{
+  width:162px;
+  background:linear-gradient(180deg,#1e1e1e,#161616);
+  border:1.5px solid rgba(200,255,0,0.15);
+  flex-shrink:0;
+}
+.watch-strap.top{
+  height:72px;
+  border-radius:10px 10px 0 0;
+  border-bottom:none;
+  order:-1;
+}
+.watch-strap.bot{
+  height:72px;
+  border-radius:0 0 20px 20px;
+  border-top:none;
+  order:1;
+}
+.strap-holes{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding-bottom:12px;
+  margin-top:auto;
+  padding-top:8px;
+}
+.strap-holes span{
+  display:block;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--onyx);
+  border:1px solid rgba(200,255,0,0.2);
+}
+
+/* Crown */
+.crown{
+  position:absolute;
+  right:-8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:6px;height:38px;
+  background:linear-gradient(90deg,var(--onyx-4),var(--onyx-3));
+  border:1px solid rgba(200,255,0,0.2);
+  border-radius:3px;
+  z-index:3;
+}
+
+/* Bezel ring inside */
+.watch-bezel{
+  width:174px;height:174px;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+
+.watch-face{
+  width:148px;height:148px;
+  border-radius:50%;
+  background:var(--onyx);
+  border:1px solid var(--onyx-5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.watch-face::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(200,255,0,0.06),transparent 60%)}
+
+.watch-brand{font-family:var(--f-serif);font-size:0.65rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+.watch-digital{font-family:var(--f-mono);font-size:1.9rem;font-weight:700;color:var(--platinum);letter-spacing:0.04em;line-height:1}
+.watch-day{font-family:var(--f-mono);font-size:0.42rem;letter-spacing:0.28em;color:var(--platinum-dim);margin-top:2px;text-transform:uppercase}
+
+.watch-hr-line{position:absolute;bottom:22px;left:12px;right:12px;height:14px;overflow:hidden;opacity:0.6}
+.watch-hr-line svg{animation:hr-slide 2.8s linear infinite}
+@keyframes hr-slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Floating data orbs */
+.data-orb{position:absolute;background:var(--onyx-3);border:1px solid var(--gold-dim);border-left:2px solid var(--gold);padding:8px 14px;font-family:var(--f-mono);animation:orb-hover 5s ease-in-out infinite;z-index:10}
+.data-orb strong{display:block;font-size:1rem;color:var(--gold);line-height:1}
+.data-orb span{font-size:0.48rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--platinum-dim)}
+.orb-1{right:0px;top:28%;animation-delay:0s}
+.orb-2{left:0px;bottom:28%;animation-delay:2.5s}
+@keyframes orb-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* SECTION BASE */
+section{padding:100px 60px}
+.section-eyebrow{font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--f-serif);font-size:clamp(2.4rem,4.5vw,4.8rem);font-weight:300;line-height:0.96;letter-spacing:-0.02em;margin-bottom:16px}
+h2 em{font-style:italic;color:var(--gold-light)}
+
+/* CONFIGURATOR SECTION */
+#configure{background:var(--onyx-2);border-top:1px solid var(--platinum-ghost);border-bottom:1px solid var(--platinum-ghost)}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:60px}
+.config-preview{position:sticky;top:90px}
+.watch-preview-ring{width:260px;height:260px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative;transition:all 0.5s var(--ease)}
+.config-options h3{font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--platinum-dim);margin-bottom:12px;margin-top:28px}
+.config-options h3:first-child{margin-top:0}
+.swatch-row{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:36px;height:36px;border-radius:50%;cursor:none;position:relative;border:2px solid transparent;transition:border-color 0.2s,transform 0.2s}
+.swatch.active{border-color:var(--platinum)}
+.swatch:hover{transform:scale(1.12)}
+.material-row{display:flex;gap:8px;flex-wrap:wrap}
+.material-btn{background:transparent;border:1px solid var(--platinum-faint);color:var(--platinum-dim);font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:8px 16px;cursor:none;transition:all 0.2s}
+.material-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-ghost)}
+.material-btn:hover{border-color:var(--platinum-dim);color:var(--platinum)}
+.config-price-row{margin-top:36px;padding-top:28px;border-top:1px solid var(--platinum-ghost);display:flex;align-items:center;justify-content:space-between}
+.config-price-label{font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum-dim)}
+.config-price-val{font-family:var(--f-serif);font-size:2.8rem;font-weight:300;color:var(--platinum)}
+.config-price-val sup{font-size:1rem;vertical-align:super}
+
+/* FEATURES — HORIZONTAL SCROLL CARDS */
+#features{padding-left:0;padding-right:0;overflow:hidden}
+.features-header{padding:0 60px;margin-bottom:48px}
+.features-scroll{display:flex;gap:1px;background:var(--platinum-ghost);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.features-scroll::-webkit-scrollbar{display:none}
+.feat-card{min-width:300px;background:var(--onyx-2);padding:48px 40px;flex-shrink:0;scroll-snap-align:start;position:relative;border-right:1px solid var(--platinum-ghost);transition:background 0.3s}
+.feat-card:hover{background:var(--onyx-3)}
+.feat-num{font-family:var(--f-serif);font-size:6rem;font-weight:300;color:var(--platinum-ghost);position:absolute;top:20px;right:24px;line-height:1;pointer-events:none}
+.feat-icon-wrap{width:48px;height:48px;border:1px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:28px;position:relative;z-index:1}
+.feat-card h3{font-family:var(--f-serif);font-size:1.5rem;font-weight:400;margin-bottom:12px;letter-spacing:-0.01em}
+.feat-card p{font-size:0.82rem;color:var(--platinum-dim);line-height:1.8}
+.feat-tag{display:inline-block;margin-top:20px;font-family:var(--f-mono);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:3px 10px}
+
+/* SPECS — DATA TABLE DESIGN */
+#specs{background:var(--onyx)}
+.specs-intro{max-width:480px;margin-bottom:60px}
+.specs-intro p{color:var(--platinum-dim);font-size:0.9rem;line-height:1.8;margin-top:16px}
+.specs-layout{display:grid;grid-template-columns:1fr 2fr;gap:48px}
+.specs-nav{display:flex;flex-direction:column;gap:2px}
+.spec-nav-btn{background:none;border:none;text-align:left;font-family:var(--f-mono);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--platinum-dim);padding:14px 18px;cursor:none;transition:all 0.2s;border-left:2px solid transparent;position:relative}
+.spec-nav-btn.active{color:var(--gold);border-left-color:var(--gold);background:var(--gold-ghost)}
+.spec-nav-btn:hover:not(.active){color:var(--platinum);background:var(--platinum-ghost)}
+.spec-panel{display:none}
+.spec-panel.active{display:block;animation:panel-in 0.3s var(--ease)}
+@keyframes panel-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--platinum-ghost)}
+.spec-row:last-child{border-bottom:none}
+.spec-k{font-size:0.8rem;color:var(--platinum-dim);font-family:var(--f-mono);letter-spacing:0.05em}
+.spec-v{font-family:var(--f-mono);font-size:0.88rem;color:var(--gold);font-weight:700}
+
+/* TESTIMONIALS — EDITORIAL */
+#testimonials{background:var(--onyx-2);border-top:1px solid var(--platinum-ghost)}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--platinum-ghost);margin-top:60px}
+.testi-item{background:var(--onyx-2);padding:48px 40px;transition:background 0.3s}
+.testi-item:hover{background:var(--onyx-3)}
+.testi-item.large{grid-column:span 2;display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.testi-quote{font-family:var(--f-serif);font-size:1.4rem;font-weight:300;line-height:1.55;font-style:italic;color:var(--platinum);margin-bottom:28px}
+.testi-quote::before{content:'"';color:var(--gold);font-size:3rem;line-height:0;vertical-align:-18px;margin-right:4px}
+.testi-byline{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:0.75rem;font-weight:700;border:1px solid var(--gold-dim);color:var(--gold);background:var(--gold-ghost);flex-shrink:0}
+.testi-name{font-family:var(--f-sans);font-size:0.85rem;font-weight:500;color:var(--platinum)}
+.testi-role{font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--platinum-dim)}
+.testi-stars{font-size:0.7rem;color:var(--gold);letter-spacing:3px;margin-bottom:16px}
+.testi-stat-block{padding:32px;background:var(--onyx);border:1px solid var(--gold-dim);text-align:center}
+.testi-stat-block strong{font-family:var(--f-serif);font-size:3.2rem;font-weight:300;color:var(--gold-light);display:block;line-height:1}
+.testi-stat-block span{font-family:var(--f-mono);font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum-dim)}
+
+/* PRICING */
+#pricing{background:var(--onyx-3);border-top:1px solid var(--platinum-ghost)}
+.pricing-intro{max-width:480px;margin-bottom:60px}
+.pricing-intro p{color:var(--platinum-dim);font-size:0.9rem;line-height:1.8;margin-top:16px}
+.pricing-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--platinum-ghost);border:1px solid var(--platinum-ghost)}
+.price-card{background:var(--onyx-3);padding:44px 36px;position:relative;transition:background 0.3s}
+.price-card:hover{background:var(--onyx-4)}
+.price-card.hero-card{background:var(--onyx-4);border-top:2px solid var(--gold)}
+.price-tier{font-family:var(--f-mono);font-size:0.58rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--platinum-dim);margin-bottom:14px}
+.price-number{font-family:var(--f-serif);font-size:3.6rem;font-weight:300;color:var(--platinum);line-height:1;margin-bottom:4px}
+.price-number sup{font-size:1.2rem;vertical-align:top;margin-top:10px;display:inline-block}
+.price-sub{font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--platinum-dim);margin-bottom:28px}
+.price-divider{height:1px;background:var(--platinum-ghost);margin-bottom:24px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.price-features li{font-size:0.82rem;color:var(--platinum-dim);display:flex;align-items:flex-start;gap:10px}
+.price-features li::before{content:'◆';color:var(--gold);font-size:0.45rem;flex-shrink:0;margin-top:5px}
+.price-features li.off{color:rgba(232,228,220,0.18)}
+.price-features li.off::before{color:rgba(232,228,220,0.1)}
+.price-badge{position:absolute;top:18px;right:18px;background:var(--gold);color:var(--onyx);font-family:var(--f-mono);font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;font-weight:700}
+.btn-price{display:block;width:100%;padding:13px;text-align:center;font-family:var(--f-mono);font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;cursor:none;border:none;transition:all 0.2s}
+.btn-price-outline{background:transparent;border:1px solid var(--platinum-faint);color:var(--platinum)}
+.btn-price-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-price-fill{background:var(--gold);color:var(--onyx);font-weight:700}
+.btn-price-fill:hover{background:var(--gold-light)}
+
+/* SIGNUP — DARK LUXURY */
+#signup{background:var(--onyx);border-top:1px solid var(--platinum-ghost);position:relative;overflow:hidden}
+#signup::after{content:'RADO';position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--f-serif);font-size:22vw;font-weight:300;color:rgba(232,228,220,0.03);pointer-events:none;letter-spacing:0.1em;white-space:nowrap}
+.signup-content{max-width:560px;position:relative;z-index:1}
+.signup-content h2{margin-bottom:12px}
+.signup-content>p{color:var(--platinum-dim);font-style:italic;margin-bottom:40px;font-size:0.92rem;line-height:1.8}
+.signup-row{display:flex;gap:0;max-width:480px}
+.signup-row input{flex:1;background:var(--onyx-3);border:1px solid var(--platinum-faint);border-right:none;color:var(--platinum);padding:13px 18px;font-family:var(--f-mono);font-size:0.78rem;outline:none;transition:border-color 0.2s}
+.signup-row input::placeholder{color:var(--platinum-dim)}
+.signup-row input:focus{border-color:var(--gold)}
+.signup-row button{background:var(--gold);color:var(--onyx);border:none;padding:13px 26px;font-family:var(--f-mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;cursor:none;font-weight:700;flex-shrink:0;transition:background 0.2s}
+.signup-row button:hover{background:var(--gold-light)}
+.signup-fine{font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.08em;color:rgba(232,228,220,0.22);margin-top:14px}
+.signup-success{display:none;align-items:center;gap:10px;font-family:var(--f-mono);font-size:0.78rem;color:var(--gold);margin-top:12px}
+
+/* FOOTER */
+footer{background:var(--onyx);border-top:1px solid var(--platinum-ghost);padding:60px 60px 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--platinum-ghost)}
+.footer-logo{font-family:var(--f-serif);font-size:2rem;font-weight:300;letter-spacing:0.3em;color:var(--platinum);margin-bottom:16px;display:block}
+.footer-brand p{font-size:0.78rem;color:var(--platinum-dim);max-width:220px;line-height:1.8;font-style:italic}
+.footer-col h4{font-family:var(--f-mono);font-size:0.55rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--platinum-dim);margin-bottom:18px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{font-size:0.8rem;color:rgba(232,228,220,0.36);text-decoration:none;transition:color 0.2s;font-style:italic;font-family:var(--f-serif)}
+.footer-col ul a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.1em;color:rgba(232,228,220,0.2)}
+.socials{display:flex;gap:10px}
+.social{width:32px;height:32px;border:1px solid var(--platinum-ghost);display:flex;align-items:center;justify-content:center;color:var(--platinum-dim);text-decoration:none;font-size:0.7rem;font-family:var(--f-mono);transition:all 0.2s}
+.social:hover{border-color:var(--gold);color:var(--gold)}
+
+/* MOBILE NAV OVERLAY */
+.mobile-overlay{display:none;position:fixed;inset:0;background:var(--onyx);z-index:490;flex-direction:column;justify-content:center;align-items:center;gap:32px}
+.mobile-overlay.show{display:flex}
+.mobile-overlay a{font-family:var(--f-serif);font-size:2.2rem;font-weight:300;letter-spacing:0.08em;color:var(--platinum-dim);text-decoration:none;transition:color 0.2s;font-style:italic}
+.mobile-overlay a:hover{color:var(--gold)}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.sr.visible{opacity:1;transform:none}
+.sr.d1{transition-delay:80ms}.sr.d2{transition-delay:160ms}.sr.d3{transition-delay:240ms}.sr.d4{transition-delay:320ms}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .config-grid{grid-template-columns:1fr}
+  .specs-layout{grid-template-columns:1fr}
+  .specs-nav{flex-direction:row;flex-wrap:wrap}
+  .spec-nav-btn{border-left:none;border-bottom:2px solid transparent}
+  .spec-nav-btn.active{border-bottom-color:var(--gold);border-left-color:transparent}
+  .testi-item.large{grid-column:span 2;grid-template-columns:1fr}
+  .pricing-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media(max-width:768px){
+  nav{padding:0 24px}
+  .nav-links,.nav-action{display:none}
+  .hamburger{display:flex}
+  section{padding:70px 24px}
+  .hero-left{padding:80px 24px 60px}
+  .features-scroll .feat-card{min-width:260px}
+  .testi-grid{grid-template-columns:1fr}
+  .testi-item.large{grid-column:span 1;grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  footer{padding:48px 24px 32px}
+  .signup-row{flex-direction:column}
+  .signup-row input{border-right:1px solid var(--platinum-faint);border-bottom:none}
+  .pricing-row{grid-template-columns:1fr}
+  #features{padding-left:0;padding-right:0}
+  .features-header{padding:0 24px}
+}
+</style>
 </head>
 <body>
- 
-<!-- ── HEADER ── -->
-<header>
-  <a href="#" class="logo"><span class="logo-dot"></span>APEX</a>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#specs">Specs</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#testimonials">Reviews</a>
-    <a href="#signup" class="nav-cta">Order Now</a>
-  </nav>
-  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
- 
-<!-- Mobile Nav -->
-<div class="mobile-nav" id="mobileNav">
-  <a href="#features" class="mobile-link">Features</a>
-  <a href="#specs" class="mobile-link">Specs</a>
-  <a href="#pricing" class="mobile-link">Pricing</a>
-  <a href="#testimonials" class="mobile-link">Reviews</a>
-  <a href="#signup" class="nav-cta mobile-link">Order Now</a>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">R<span>A</span>DO</a>
+  <ul class="nav-links">
+    <li><a href="#configure">Configure</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#pricing" class="nav-action">Acquire</a>
+  <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <a href="#configure" class="mob-link">Configure</a>
+  <a href="#features" class="mob-link">Features</a>
+  <a href="#specs" class="mob-link">Specifications</a>
+  <a href="#testimonials" class="mob-link">Reviews</a>
+  <a href="#pricing" class="mob-link">Acquire</a>
 </div>
- 
-<!-- ── HERO ── -->
+
+<!-- HERO -->
 <section id="hero">
-  <div class="hero-content">
-    <div class="hero-tag">Now Available — Gen 3</div>
-    <h1>TRAIN<br><span class="stroke">SMARTER</span><br><span class="accent">LIVE BOLD</span></h1>
-    <p class="hero-sub">The APEX Watch isn't just a timepiece — it's your performance co-pilot. Advanced biometrics, 14-day battery, built for athletes who refuse to settle.</p>
-    <div class="hero-actions">
-      <a href="#pricing" class="btn-primary">Get APEX Watch →</a>
-      <a href="#features" class="btn-ghost">Explore Features</a>
+  <div class="hero-left">
+    <div class="hero-kicker">Rado Precision — Gen III</div>
+    <h1 class="hero-title">
+      Precision<br>
+      <em>Beyond</em><br>
+      <strong>Measure</strong>
+    </h1>
+    <p class="hero-desc">Forged for those who measure their life in milestones, not minutes. Where Swiss engineering meets biometric mastery.</p>
+    <div class="hero-cta-row">
+      <a href="#configure" class="btn-gold">Configure Yours →</a>
+      <a href="#features" class="btn-outline">Discover</a>
     </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <strong>14D</strong>
+    <div class="hero-meta">
+      <div class="hero-meta-item sr d1">
+        <strong>14<small style="font-size:1.4rem">D</small></strong>
         <span>Battery Life</span>
       </div>
-      <div class="hero-stat">
-        <strong>50M</strong>
-        <span>Water Resist</span>
+      <div class="hero-meta-item sr d2">
+        <strong>50<small style="font-size:1.4rem">M</small></strong>
+        <span>Water Depth</span>
       </div>
-      <div class="hero-stat">
-        <strong>98%</strong>
+      <div class="hero-meta-item sr d3">
+        <strong>98<small style="font-size:1.4rem">%</small></strong>
         <span>HR Accuracy</span>
       </div>
     </div>
   </div>
- 
-  <div class="hero-visual">
-    <div class="watch-ring"></div>
-    <div class="watch-ring"></div>
-    <div class="watch-ring"></div>
- 
-    <div style="position:relative;">
-      <div class="watch-strap top"></div>
-      <div class="watch-body">
-        <div class="watch-btn"></div>
-        <div class="watch-screen">
-          <div class="watch-time" id="watchTime">09:41</div>
-          <div class="watch-date">WED · MAY 13</div>
-          <div class="watch-metrics">
-            <div class="w-metric">
-              <div class="w-metric-val">♥ 72</div>
-              <div class="w-metric-label">BPM</div>
-            </div>
-            <div class="w-metric">
-              <div class="w-metric-val">98%</div>
-              <div class="w-metric-label">SpO₂</div>
+
+  <!-- HERO RIGHT — watch fully visible, no clip -->
+  <div class="hero-right">
+    <div class="watch-scene">
+      <div class="watch-ring r1"></div>
+      <div class="watch-ring r2"></div>
+
+      <div class="watch-assembly">
+      <div class="watch-strap top">
+        <div class="strap-holes"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="watch-outer">
+        <div class="watch-bezel" id="bezel">
+          <div class="watch-face">
+            <div class="watch-brand">RADO</div>
+            <div class="watch-digital" id="heroTime">--:--</div>
+            <div class="watch-day" id="heroDate">--- · --- --</div>
+            <div class="watch-hr-line">
+              <svg width="440" height="16" viewBox="0 0 440 16">
+                <polyline points="0,8 18,8 24,2 30,14 36,4 42,12 48,8 66,8 72,2 78,14 84,4 90,12 96,8 114,8 120,2 126,14 132,4 138,12 144,8 162,8 168,2 174,14 180,4 186,12 192,8 210,8 216,2 222,14 228,4 234,12 240,8 258,8 264,2 270,14 276,4 282,12 288,8 306,8 312,2 318,14 324,4 330,12 336,8 354,8 360,2 366,14 372,4 378,12 384,8 402,8 408,2 414,14 420,4 426,12 432,8 440,8" stroke="#C8FF00" stroke-width="1" fill="none" opacity="0.7"/>
+              </svg>
             </div>
           </div>
-          <div class="hrm">
-            <svg width="310" height="24" viewBox="0 0 310 24" fill="none">
-              <polyline points="0,12 20,12 28,4 34,20 40,8 46,16 52,12 80,12 88,4 94,20 100,8 106,16 112,12 140,12 148,4 154,20 160,8 166,16 172,12 200,12 208,4 214,20 220,8 226,16 232,12 260,12 268,4 274,20 280,8 286,16 292,12 310,12" stroke="#00FFB2" stroke-width="1.5" fill="none" opacity="0.7"/>
-            </svg>
-          </div>
+          <div class="crown"></div>
         </div>
       </div>
-      <div class="watch-strap bottom"></div>
-    </div>
- 
-    <div class="float-badge badge-steps">
-      <span class="icon">🏃</span>
-      <div><strong>8,432</strong><span>Steps today</span></div>
-    </div>
-    <div class="float-badge badge-cal">
-      <span class="icon">🔥</span>
-      <div><strong>642 kcal</strong><span>Burned</span></div>
+
+      <div class="watch-strap bot"></div>
+      </div><!-- end watch-assembly -->
+
+      <div class="data-orb orb-1">
+        <strong id="orbBpm">72</strong>
+        <span>BPM</span>
+      </div>
+      <div class="data-orb orb-2">
+        <strong>98%</strong>
+        <span>SpO₂</span>
+      </div>
     </div>
   </div>
 </section>
- 
-<!-- ── FEATURES ── -->
+
+<!-- CONFIGURATOR -->
+<section id="configure">
+  <div class="section-eyebrow sr">Personalise</div>
+  <h2 class="sr">Build Your <em>RADO</em></h2>
+  <div class="config-grid">
+    <div class="config-preview sr">
+      <div class="watch-preview-ring" id="previewRing" style="background:radial-gradient(circle at 35% 30%,#1E1E1E,#080808);border:2px solid #C8FF00;box-shadow:0 0 40px rgba(200,255,0,0.1)">
+        <div style="text-align:center">
+          <div style="font-family:var(--f-serif);letter-spacing:0.3em;color:var(--gold);font-size:0.75rem;margin-bottom:8px">RADO</div>
+          <div style="font-family:var(--f-mono);font-size:2rem;color:var(--platinum)" id="previewTime">--:--</div>
+          <div style="font-family:var(--f-mono);font-size:0.45rem;letter-spacing:0.2em;color:var(--platinum-dim);margin-top:4px" id="previewDate">--- · ---</div>
+          <div style="margin-top:16px;display:flex;gap:8px;justify-content:center">
+            <div style="background:var(--onyx);border:1px solid var(--gold-dim);padding:6px 12px;text-align:center">
+              <div style="font-family:var(--f-mono);font-size:0.8rem;color:var(--gold)">♥ 72</div>
+              <div style="font-family:var(--f-mono);font-size:0.4rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--platinum-dim)">BPM</div>
+            </div>
+            <div style="background:var(--onyx);border:1px solid var(--gold-dim);padding:6px 12px;text-align:center">
+              <div style="font-family:var(--f-mono);font-size:0.8rem;color:var(--gold)">98%</div>
+              <div style="font-family:var(--f-mono);font-size:0.4rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--platinum-dim)">SpO₂</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <div style="font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum-dim)" id="previewLabel">Rado Pro · Midnight Onyx · Titanium</div>
+      </div>
+    </div>
+
+    <div class="config-options sr d1">
+      <h3>Case Colour</h3>
+      <div class="swatch-row" id="colorSwatches">
+        <div class="swatch active" data-color="#080808" data-border="#C8FF00" data-name="Midnight Onyx" style="background:#1a1a1a;border-color:var(--platinum)"></div>
+        <div class="swatch" data-color="#1a1a2e" data-border="#7EB8F7" data-name="Deep Sapphire" style="background:#1a1a2e"></div>
+        <div class="swatch" data-color="#1c1007" data-border="#C8FF00" data-name="Cognac Bronze" style="background:#3d2b1a"></div>
+        <div class="swatch" data-color="#0f1a0f" data-border="#5DA05D" data-name="Forest Slate" style="background:#1a2e1a"></div>
+        <div class="swatch" data-color="#1a0f0f" data-border="#C0392B" data-name="Crimson Eclipse" style="background:#2e1a1a"></div>
+      </div>
+
+      <h3>Case Material</h3>
+      <div class="material-row" id="materialBtns">
+        <button class="material-btn active" data-mat="Titanium" data-price="0">Titanium</button>
+        <button class="material-btn" data-mat="Ceramic" data-price="50">Ceramic</button>
+        <button class="material-btn" data-mat="Carbon Fibre" data-price="120">Carbon Fibre</button>
+      </div>
+
+      <h3>Strap</h3>
+      <div class="material-row" id="strapBtns">
+        <button class="material-btn active" data-strap="Silicone" data-price="0">Silicone</button>
+        <button class="material-btn" data-strap="Leather" data-price="40">Leather</button>
+        <button class="material-btn" data-strap="Steel Mesh" data-price="80">Steel Mesh</button>
+        <button class="material-btn" data-strap="Rubber Sport" data-price="20">Rubber Sport</button>
+      </div>
+
+      <h3>Model</h3>
+      <div class="material-row" id="modelBtns">
+        <button class="material-btn" data-model="Rado Lite" data-price="199">Lite — $199</button>
+        <button class="material-btn active" data-model="Rado Pro" data-price="349">Pro — $349</button>
+        <button class="material-btn" data-model="Rado Elite" data-price="499">Elite — $499</button>
+      </div>
+
+      <div class="config-price-row">
+        <div>
+          <div class="config-price-label">Your Configuration</div>
+          <div style="font-family:var(--f-mono);font-size:0.6rem;color:var(--platinum-dim);margin-top:4px" id="configSummary">Rado Pro · Midnight Onyx · Titanium · Silicone</div>
+        </div>
+        <div>
+          <div class="config-price-label" style="text-align:right;margin-bottom:4px">Total</div>
+          <div class="config-price-val"><sup>$</sup><span id="configPrice">349</span></div>
+        </div>
+      </div>
+      <a href="#pricing" class="btn-gold" style="display:inline-block;margin-top:20px">Order This Config →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
 <section id="features">
-  <div class="features-header">
-    <div class="section-label">What's Inside</div>
-    <h2>BUILT FOR PEAK PERFORMANCE</h2>
-    <p>Six precision sensors working in harmony to give you insights that actually matter.</p>
+  <div class="features-header sr">
+    <div class="section-eyebrow">Engineering</div>
+    <h2>Six Pillars of <em>Performance</em></h2>
   </div>
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="feat-icon">❤️</div>
-      <h3>CONTINUOUS HR MONITOR</h3>
-      <p>Medical-grade optical sensor tracks heart rate 24/7. Detects irregularities and alerts you before symptoms appear.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">💧</div>
-      <h3>HYDRATION TRACKER</h3>
-      <p>Real-time hydration index via bioimpedance sensing. Get personalized drink reminders based on sweat rate and exertion.</p>
-      <span class="feat-badge">New</span>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">🛰️</div>
-      <h3>DUAL-BAND GPS</h3>
-      <p>L1+L5 GPS for centimeter-level accuracy in canyons, tunnels, and urban forests. Never lose your route again.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">🧠</div>
-      <h3>RECOVERY AI</h3>
-      <p>Learns your sleep patterns, HRV, and stress data to recommend optimal training loads with personalized weekly plans.</p>
-      <span class="feat-badge">AI</span>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">🩸</div>
-      <h3>BLOOD OXYGEN SpO₂</h3>
-      <p>Continuous blood-oxygen monitoring with altitude acclimatization support. Indispensable for mountaineers and travelers.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">⚡</div>
-      <h3>14-DAY BATTERY</h3>
-      <p>5nm processor maximizes efficiency. 14 days normal use, 60 hours GPS. Charged fully in 90 minutes via magnetic dock.</p>
-    </div>
+  <div class="features-scroll">
+    <div class="feat-card"><div class="feat-num">01</div><div class="feat-icon-wrap">❤️</div><h3>Continuous HR</h3><p>Medical-grade optical sensor tracks heart rate 24/7, detecting irregularities before symptoms appear.</p><span class="feat-tag">Always On</span></div>
+    <div class="feat-card"><div class="feat-num">02</div><div class="feat-icon-wrap">💧</div><h3>Hydration Index</h3><p>Real-time hydration via bioimpedance. Personalised drink reminders based on sweat rate and exertion level.</p><span class="feat-tag">New Gen III</span></div>
+    <div class="feat-card"><div class="feat-num">03</div><div class="feat-icon-wrap">🛰️</div><h3>Dual-Band GPS</h3><p>L1+L5 GPS delivers centimetre-level accuracy in canyons, tunnels, and dense urban environments.</p><span class="feat-tag">L1 + L5</span></div>
+    <div class="feat-card"><div class="feat-num">04</div><div class="feat-icon-wrap">🧠</div><h3>Recovery AI</h3><p>Learns your sleep, HRV, and stress patterns to prescribe optimal training loads week by week.</p><span class="feat-tag">AI Powered</span></div>
+    <div class="feat-card"><div class="feat-num">05</div><div class="feat-icon-wrap">🩸</div><h3>Blood Oxygen SpO₂</h3><p>Continuous blood-oxygen monitoring with altitude acclimatisation — essential for high-altitude expeditions.</p><span class="feat-tag">Continuous</span></div>
+    <div class="feat-card"><div class="feat-num">06</div><div class="feat-icon-wrap">⚡</div><h3>14-Day Battery</h3><p>5nm dual-core processor sips power. 14 days normal use, 60 hours GPS, 45-day ultra-endurance mode.</p><span class="feat-tag">580mAh</span></div>
   </div>
 </section>
- 
-<!-- ── SPECS TABS ── -->
+
+<!-- SPECS -->
 <section id="specs">
-  <div class="section-label">Deep Dive</div>
-  <h2>TECHNICAL SPECIFICATIONS</h2>
-  <div class="tabs-wrapper" style="margin-top:2.5rem;">
-    <div class="tabs-header">
-      <button class="tab-btn active" data-tab="hardware">Hardware</button>
-      <button class="tab-btn" data-tab="sensors">Sensors</button>
-      <button class="tab-btn" data-tab="connectivity">Connectivity</button>
-      <button class="tab-btn" data-tab="battery">Battery</button>
+  <div class="specs-intro sr">
+    <div class="section-eyebrow">Technical</div>
+    <h2>The <em>Details</em></h2>
+    <p>Every component chosen for performance. Every specification exceeded by design.</p>
+  </div>
+  <div class="specs-layout sr d1">
+    <div class="specs-nav">
+      <button class="spec-nav-btn active" data-panel="hw">Hardware</button>
+      <button class="spec-nav-btn" data-panel="sen">Sensors</button>
+      <button class="spec-nav-btn" data-panel="con">Connectivity</button>
+      <button class="spec-nav-btn" data-panel="bat">Battery</button>
     </div>
- 
-    <div class="tab-panel active" id="tab-hardware">
-      <div class="spec-grid">
-        <div class="spec-item"><span class="spec-key">Display</span><span class="spec-val">1.4" AMOLED 454×454</span></div>
-        <div class="spec-item"><span class="spec-key">Case Material</span><span class="spec-val">Titanium Grade 5</span></div>
-        <div class="spec-item"><span class="spec-key">Glass</span><span class="spec-val">Sapphire Crystal</span></div>
-        <div class="spec-item"><span class="spec-key">Weight</span><span class="spec-val">47g (without strap)</span></div>
-        <div class="spec-item"><span class="spec-key">Water Resistance</span><span class="spec-val">5ATM + IP68</span></div>
-        <div class="spec-item"><span class="spec-key">Processor</span><span class="spec-val">5nm Dual-Core 200MHz</span></div>
+    <div>
+      <div class="spec-panel active" id="sp-hw">
+        <div class="spec-row"><span class="spec-k">Display</span><span class="spec-v">1.4" AMOLED 454×454</span></div>
+        <div class="spec-row"><span class="spec-k">Case</span><span class="spec-v">Titanium Grade 5</span></div>
+        <div class="spec-row"><span class="spec-k">Glass</span><span class="spec-v">Sapphire Crystal</span></div>
+        <div class="spec-row"><span class="spec-k">Weight</span><span class="spec-v">47g (without strap)</span></div>
+        <div class="spec-row"><span class="spec-k">Water Resistance</span><span class="spec-v">5ATM + IP68</span></div>
+        <div class="spec-row"><span class="spec-k">Processor</span><span class="spec-v">5nm Dual-Core 200MHz</span></div>
       </div>
-    </div>
- 
-    <div class="tab-panel" id="tab-sensors">
-      <div class="sensor-list">
-        <span class="sensor-tag">Optical HR (PPG)</span>
-        <span class="sensor-tag">SpO₂ Sensor</span>
-        <span class="sensor-tag">ECG Electrode</span>
-        <span class="sensor-tag">Skin Temp</span>
-        <span class="sensor-tag">Bioimpedance</span>
-        <span class="sensor-tag">6-axis IMU</span>
-        <span class="sensor-tag">Barometric Alt.</span>
-        <span class="sensor-tag">Ambient Light</span>
-        <span class="sensor-tag">HRV Analysis</span>
-        <span class="sensor-tag">Stress Index</span>
-        <span class="sensor-tag">Galvanic Skin</span>
-        <span class="sensor-tag">UV Index</span>
+      <div class="spec-panel" id="sp-sen">
+        <div class="spec-row"><span class="spec-k">Heart Rate</span><span class="spec-v">Optical PPG 24/7</span></div>
+        <div class="spec-row"><span class="spec-k">Blood Oxygen</span><span class="spec-v">SpO₂ Continuous</span></div>
+        <div class="spec-row"><span class="spec-k">ECG</span><span class="spec-v">Single-lead Electrode</span></div>
+        <div class="spec-row"><span class="spec-k">Motion</span><span class="spec-v">6-axis IMU</span></div>
+        <div class="spec-row"><span class="spec-k">Altitude</span><span class="spec-v">Barometric Sensor</span></div>
+        <div class="spec-row"><span class="spec-k">Skin</span><span class="spec-v">Temp + Galvanic + HRV</span></div>
       </div>
-    </div>
- 
-    <div class="tab-panel" id="tab-connectivity">
-      <div class="spec-grid">
-        <div class="spec-item"><span class="spec-key">GPS</span><span class="spec-val">L1+L5 Dual-Band</span></div>
-        <div class="spec-item"><span class="spec-key">Bluetooth</span><span class="spec-val">5.3 BLE</span></div>
-        <div class="spec-item"><span class="spec-key">Wi-Fi</span><span class="spec-val">802.11 b/g/n</span></div>
-        <div class="spec-item"><span class="spec-key">NFC</span><span class="spec-val">Yes (Payments)</span></div>
-        <div class="spec-item"><span class="spec-key">Satellite</span><span class="spec-val">GPS, GLONASS, Galileo</span></div>
-        <div class="spec-item"><span class="spec-key">Compatibility</span><span class="spec-val">iOS 15+ / Android 10+</span></div>
+      <div class="spec-panel" id="sp-con">
+        <div class="spec-row"><span class="spec-k">GPS</span><span class="spec-v">L1+L5 Dual-Band</span></div>
+        <div class="spec-row"><span class="spec-k">Bluetooth</span><span class="spec-v">5.3 BLE</span></div>
+        <div class="spec-row"><span class="spec-k">Wi-Fi</span><span class="spec-v">802.11 b/g/n</span></div>
+        <div class="spec-row"><span class="spec-k">NFC</span><span class="spec-v">Payments & Transit</span></div>
+        <div class="spec-row"><span class="spec-k">Satellite</span><span class="spec-v">GPS · GLONASS · Galileo</span></div>
+        <div class="spec-row"><span class="spec-k">Compatibility</span><span class="spec-v">iOS 15+ / Android 10+</span></div>
       </div>
-    </div>
- 
-    <div class="tab-panel" id="tab-battery">
-      <div class="spec-grid">
-        <div class="spec-item"><span class="spec-key">Capacity</span><span class="spec-val">580 mAh</span></div>
-        <div class="spec-item"><span class="spec-key">Normal Use</span><span class="spec-val">14 days</span></div>
-        <div class="spec-item"><span class="spec-key">GPS Active</span><span class="spec-val">60 hours</span></div>
-        <div class="spec-item"><span class="spec-key">Ultra Endurance</span><span class="spec-val">45 days</span></div>
-      </div>
-      <div class="battery-bar" style="margin-top:2rem;">
-        <div class="bbar-label"><span>Charge Level (Demo)</span><span>86%</span></div>
-        <div class="bbar-track"><div class="bbar-fill" style="width:86%;"></div></div>
-      </div>
-      <div class="battery-bar">
-        <div class="bbar-label"><span>Full Charge Time</span><span>90 min</span></div>
-        <div class="bbar-track"><div class="bbar-fill" style="width:45%; background: linear-gradient(90deg,#FF4D6D,#ff8c69);box-shadow:0 0 12px rgba(255,77,109,0.4);"></div></div>
+      <div class="spec-panel" id="sp-bat">
+        <div class="spec-row"><span class="spec-k">Capacity</span><span class="spec-v">580 mAh</span></div>
+        <div class="spec-row"><span class="spec-k">Normal Use</span><span class="spec-v">14 days</span></div>
+        <div class="spec-row"><span class="spec-k">GPS Active</span><span class="spec-v">60 hours</span></div>
+        <div class="spec-row"><span class="spec-k">Ultra Endurance</span><span class="spec-v">45 days</span></div>
+        <div class="spec-row"><span class="spec-k">Full Charge</span><span class="spec-v">90 minutes</span></div>
+        <div class="spec-row"><span class="spec-k">Charging</span><span class="spec-v">Magnetic Dock</span></div>
       </div>
     </div>
   </div>
 </section>
- 
-<!-- ── PRICING ── -->
-<section id="pricing">
-  <div class="section-label">Pricing</div>
-  <h2>CHOOSE YOUR APEX</h2>
-  <div class="pricing-grid">
-    <!-- Lite -->
-    <div class="plan-card">
-      <div class="plan-name">Apex Lite</div>
-      <div class="plan-price">
-        <span class="currency">$</span>
-        <span class="amount">199</span>
-      </div>
-      <div class="plan-sub">One-time purchase</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Continuous HR & SpO₂</li>
-        <li>Single-band GPS</li>
-        <li>7-day battery life</li>
-        <li>Sleep tracking</li>
-        <li>Aluminum case</li>
-        <li>Standard App (free)</li>
-        <li class="cross">ECG & HRV Analysis</li>
-        <li class="cross">Recovery AI Coach</li>
-        <li class="cross">Dual-band GPS</li>
-      </ul>
-      <button class="btn-plan btn-plan-outline">Get Lite</button>
-    </div>
- 
-    <!-- Pro — Featured -->
-    <div class="plan-card featured">
-      <span class="plan-featured-badge">Most Popular</span>
-      <div class="plan-name">Apex Pro</div>
-      <div class="plan-price">
-        <span class="currency">$</span>
-        <span class="amount">349</span>
-      </div>
-      <div class="plan-sub">One-time + $4.99/mo app</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Everything in Lite</li>
-        <li>Dual-band L1+L5 GPS</li>
-        <li>14-day battery life</li>
-        <li>ECG & HRV Analysis</li>
-        <li>Titanium case</li>
-        <li>Recovery AI Coach</li>
-        <li>Sapphire crystal glass</li>
-        <li class="cross">Team dashboard</li>
-      </ul>
-      <button class="btn-plan btn-plan-solid">Get Pro</button>
-    </div>
- 
-    <!-- Elite -->
-    <div class="plan-card">
-      <div class="plan-name">Apex Elite</div>
-      <div class="plan-price">
-        <span class="currency">$</span>
-        <span class="amount">499</span>
-      </div>
-      <div class="plan-sub">One-time + $9.99/mo app</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Everything in Pro</li>
-        <li>Team & coach dashboard</li>
-        <li>45-day ultra endurance</li>
-        <li>Priority concierge support</li>
-        <li>Annual health report PDF</li>
-        <li>Custom engraving</li>
-        <li>3-year warranty</li>
-        <li>Early feature access</li>
-      </ul>
-      <button class="btn-plan btn-plan-outline">Get Elite</button>
-    </div>
-  </div>
-</section>
- 
-<!-- ── TESTIMONIALS ── -->
+
+<!-- TESTIMONIALS -->
 <section id="testimonials">
-  <div class="testimonials-header">
-    <div class="section-label">Reviews</div>
-    <h2>WORN BY CHAMPIONS</h2>
-  </div>
-  <div class="testimonials-slider">
-    <div style="overflow: hidden;">
-      <div class="slider-track" id="sliderTrack">
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"Switched from a competitor after 4 years. The dual-band GPS accuracy in mountain trails is genuinely unmatched. My Strava segments have never been more precise."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:rgba(0,255,178,0.12);color:var(--accent);">SM</div>
-            <div>
-              <div class="testi-name">Sarah M.</div>
-              <div class="testi-role">Ultra Trail Runner</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"The Recovery AI literally told me not to do a hard session two days before my triathlon. I listened. PR'd by 4 minutes. This watch pays for itself."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:rgba(255,77,109,0.12);color:var(--accent2);">JK</div>
-            <div>
-              <div class="testi-name">James K.</div>
-              <div class="testi-role">Ironman Triathlete</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"Battery is the real deal. I do 3-week expeditions. The 45-day ultra endurance mode with breadcrumb GPS has been a complete game changer for remote navigation."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:rgba(0,212,255,0.12);color:#00d4ff;">AL</div>
-            <div>
-              <div class="testi-name">Amara L.</div>
-              <div class="testi-role">Mountaineer & Guide</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars">★★★★☆</div>
-          <p class="testi-text">"Bought the Lite as a 'try before upgrade' and ended up upgrading in 2 weeks. The ECG feature detected an irregular rhythm my doctor confirmed. Worth every penny."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:rgba(255,200,0,0.12);color:#FFC800;">DT</div>
-            <div>
-              <div class="testi-name">David T.</div>
-              <div class="testi-role">Cyclist & Cardiologist</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"As a swim coach I needed something that could keep up in the pool. APEX handles open-water and lap swimming equally well. The HRV data has transformed my training blocks."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:rgba(0,255,178,0.08);color:var(--accent);">NR</div>
-            <div>
-              <div class="testi-name">Nina R.</div>
-              <div class="testi-role">Olympic Swimming Coach</div>
-            </div>
-          </div>
+  <div class="section-eyebrow sr">Voices</div>
+  <h2 class="sr">Worn by <em>Champions</em></h2>
+  <div class="testi-grid">
+    <div class="testi-item large sr">
+      <div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Switched from a competitor after four years. The dual-band GPS accuracy on mountain trails is genuinely unmatched — my Strava segments have never been more precise.</div>
+        <div class="testi-byline">
+          <div class="testi-avatar">SM</div>
+          <div><div class="testi-name">Sarah M.</div><div class="testi-role">Ultra Trail Runner · 40,000km logged</div></div>
         </div>
       </div>
+      <div>
+        <div class="testi-stat-block"><strong>40K</strong><span>Kilometres Tracked</span></div>
+        <div class="testi-stat-block" style="margin-top:1px"><strong>3</strong><span>Ultra Podiums This Season</span></div>
+      </div>
     </div>
-    <div class="slider-controls">
-      <button class="slider-btn" id="prevBtn">←</button>
-      <div class="slider-dots" id="sliderDots"></div>
-      <button class="slider-btn" id="nextBtn">→</button>
+    <div class="testi-item sr d1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">The Recovery AI told me not to train two days before my triathlon. I listened. PR'd by 4 minutes. This watch pays for itself.</div>
+      <div class="testi-byline">
+        <div class="testi-avatar" style="background:rgba(192,57,43,0.1);color:#C0392B;border-color:rgba(192,57,43,0.3)">JK</div>
+        <div><div class="testi-name">James K.</div><div class="testi-role">Ironman Triathlete</div></div>
+      </div>
+    </div>
+    <div class="testi-item sr d2">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">I do 3-week expeditions. The 45-day ultra-endurance mode with breadcrumb GPS has been transformative for remote navigation at altitude.</div>
+      <div class="testi-byline">
+        <div class="testi-avatar" style="background:rgba(126,184,247,0.1);color:#7EB8F7;border-color:rgba(126,184,247,0.2)">AL</div>
+        <div><div class="testi-name">Amara L.</div><div class="testi-role">Mountaineer & Guide</div></div>
+      </div>
+    </div>
+    <div class="testi-item sr d3">
+      <div class="testi-stars">★★★★☆</div>
+      <div class="testi-quote">The ECG feature detected an irregular rhythm my cardiologist later confirmed. Started on the Lite, upgraded in two weeks. Worth every penny.</div>
+      <div class="testi-byline">
+        <div class="testi-avatar" style="background:rgba(200,255,0,0.1);color:var(--gold);border-color:var(--gold-dim)">DT</div>
+        <div><div class="testi-name">David T.</div><div class="testi-role">Cyclist & Cardiologist</div></div>
+      </div>
+    </div>
+    <div class="testi-item sr d4">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">RADO handles open-water and lap swimming equally well. The HRV data has transformed how I periodise my athletes' training blocks.</div>
+      <div class="testi-byline">
+        <div class="testi-avatar" style="background:rgba(93,202,165,0.1);color:#5DCAA5;border-color:rgba(93,202,165,0.2)">NR</div>
+        <div><div class="testi-name">Nina R.</div><div class="testi-role">Olympic Swimming Coach</div></div>
+      </div>
     </div>
   </div>
 </section>
- 
-<!-- ── SIGNUP ── -->
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-intro sr">
+    <div class="section-eyebrow">Acquisition</div>
+    <h2>Choose Your <em>RADO</em></h2>
+    <p>Three tiers of precision. One lifetime companion. All backed by our legendary Swiss service promise.</p>
+  </div>
+  <div class="pricing-row sr d1">
+    <div class="price-card">
+      <div class="price-tier">Rado Lite</div>
+      <div class="price-number"><sup>$</sup>199</div>
+      <div class="price-sub">One-time · Aluminium case</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Continuous HR & SpO₂</li><li>Single-band GPS</li><li>7-day battery life</li><li>Sleep tracking</li><li>Standard App (free)</li>
+        <li class="off">ECG & HRV Analysis</li><li class="off">Recovery AI Coach</li><li class="off">Dual-band GPS</li>
+      </ul>
+      <button class="btn-price btn-price-outline">Select Lite</button>
+    </div>
+    <div class="price-card hero-card">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-tier">Rado Pro</div>
+      <div class="price-number"><sup>$</sup>349</div>
+      <div class="price-sub">One-time + $4.99/mo app</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Lite</li><li>Dual-band L1+L5 GPS</li><li>14-day battery life</li><li>ECG & HRV Analysis</li>
+        <li>Titanium case</li><li>Recovery AI Coach</li><li>Sapphire crystal glass</li>
+        <li class="off">Team dashboard</li>
+      </ul>
+      <button class="btn-price btn-price-fill">Select Pro</button>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Rado Elite</div>
+      <div class="price-number"><sup>$</sup>499</div>
+      <div class="price-sub">One-time + $9.99/mo app</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Pro</li><li>Team & coach dashboard</li><li>45-day ultra endurance</li><li>Priority concierge</li>
+        <li>Annual health PDF</li><li>Custom engraving</li><li>3-year warranty</li><li>Early feature access</li>
+      </ul>
+      <button class="btn-price btn-price-outline">Select Elite</button>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
 <section id="signup">
-  <div class="signup-inner">
-    <div class="section-label" style="justify-content:center;">Stay in the Loop</div>
-    <h2>GET EARLY ACCESS</h2>
-    <p>Join 40,000+ athletes. Be first to know about drops, updates, and exclusive pre-order pricing.</p>
-    <div id="signupFormWrap">
-      <div class="signup-form">
-        <div class="input-wrap">
-          <input type="email" id="emailInput" placeholder="your@email.com" autocomplete="email">
-          <span class="form-error" id="formError">Please enter a valid email address</span>
-        </div>
-        <button type="submit" id="signupBtn">Notify Me</button>
+  <div class="signup-content sr">
+    <div class="section-eyebrow">Exclusive Access</div>
+    <h2>Join the <em>Inner Circle</em></h2>
+    <p>40,000+ athletes already inside. Be first to receive drops, collaborations, and pre-order access at founder pricing.</p>
+    <div id="signupWrap">
+      <div class="signup-row">
+        <input type="email" id="emailIn" placeholder="your@email.com" autocomplete="email">
+        <button id="signupBtn">Notify Me</button>
       </div>
     </div>
-    <div class="form-success" id="formSuccess">
-      <span>✓</span> You're on the list! We'll be in touch.
-    </div>
-    <p class="signup-fine">No spam. Unsubscribe anytime. Promise.</p>
+    <div class="signup-success" id="signupSuccess"><span>◆</span> You're in. We'll be in touch.</div>
+    <p class="signup-fine">No noise. Unsubscribe anytime.</p>
   </div>
 </section>
- 
-<!-- ── FOOTER ── -->
+
+<!-- FOOTER -->
 <footer>
-  <div class="footer-top">
+  <div class="footer-grid">
     <div class="footer-brand">
-      <a href="#" class="logo"><span class="logo-dot"></span>APEX</a>
-      <p>The world's most advanced fitness intelligence system, worn on your wrist. Built for those who refuse to accept limits.</p>
+      <span class="footer-logo">RADO</span>
+      <p>The world's most advanced fitness intelligence, worn on your wrist. For those who refuse ordinary.</p>
     </div>
-    <div class="footer-col">
-      <h4>Product</h4>
-      <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#specs">Specifications</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#">App Download</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About APEX</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="#">Press Kit</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Support</h4>
-      <ul>
-        <li><a href="#">Help Center</a></li>
-        <li><a href="#">Warranty</a></li>
-        <li><a href="#">Returns</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
+    <div class="footer-col"><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#specs">Specifications</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">App Download</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About RADO</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Atelier</a></li><li><a href="#">Warranty</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 APEX Technologies. All rights reserved.</p>
-    <div class="footer-socials">
-      <a href="#" class="social-link" title="Twitter">𝕏</a>
-      <a href="#" class="social-link" title="Instagram">IG</a>
-      <a href="#" class="social-link" title="YouTube">YT</a>
-      <a href="#" class="social-link" title="Strava">ST</a>
+    <p class="footer-copy">© 2026 RADO Technologies SA. All rights reserved.</p>
+    <div class="socials">
+      <a href="#" class="social">𝕏</a><a href="#" class="social">IG</a><a href="#" class="social">YT</a><a href="#" class="social">ST</a>
     </div>
   </div>
 </footer>
- 
-<script src="script.js"></script>
- 
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),curR=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animRing)}animRing();
+document.querySelectorAll('a,button,.swatch,.material-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='48px';curR.style.height='48px';curR.style.opacity='0.5'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';curR.style.width='32px';curR.style.height='32px';curR.style.opacity='1'});
+});
+
+// LIVE CLOCK
+function tick(){
+  const n=new Date();
+  const h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0');
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'],months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const ts=h+':'+m,ds=days[n.getDay()]+' · '+months[n.getMonth()]+' '+n.getDate();
+  document.getElementById('heroTime').textContent=ts;
+  document.getElementById('heroDate').textContent=ds;
+  document.getElementById('previewTime').textContent=ts;
+  document.getElementById('previewDate').textContent=days[n.getDay()]+' · '+months[n.getMonth()]+' '+n.getDate();
+}
+tick();setInterval(tick,1000);
+
+// ANIMATED BPM
+let bpm=72;
+setInterval(()=>{bpm=Math.max(62,Math.min(88,bpm+Math.round((Math.random()-0.48)*3)));const el=document.getElementById('orbBpm');if(el)el.textContent=bpm},2200);
+
+// HAMBURGER
+const ham=document.getElementById('ham'),mobileOverlay=document.getElementById('mobileOverlay');
+ham.addEventListener('click',()=>{
+  const open=mobileOverlay.classList.toggle('show');
+  ham.querySelectorAll('span').forEach((s,i)=>{
+    if(open){if(i===0)s.style.transform='translateY(6px) rotate(45deg)';if(i===1)s.style.opacity='0';if(i===2)s.style.transform='translateY(-6px) rotate(-45deg)'}
+    else{s.style.transform='';s.style.opacity=''}
+  });
+});
+document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',()=>{mobileOverlay.classList.remove('show');ham.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity=''})}));
+
+// SPECS TABS
+document.querySelectorAll('.spec-nav-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.spec-nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.spec-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sp-'+btn.dataset.panel).classList.add('active');
+  });
+});
+
+// CONFIGURATOR
+let configModel=349,configMat=0,configStrap=0;
+let colorName='Midnight Onyx',matName='Titanium',strapName='Silicone',modelName='Rado Pro';
+const colorMap={'#080808':['#1E1E1E','#C8FF00'],'#1a1a2e':['#1a1a2e','#7EB8F7'],'#1c1007':['#3d2b1a','#C8FF00'],'#0f1a0f':['#1a2e1a','#5DA05D'],'#1a0f0f':['#2e1a1a','#C0392B']};
+function updateConfig(){
+  const total=configModel+configMat+configStrap;
+  document.getElementById('configPrice').textContent=total;
+  document.getElementById('configSummary').textContent=modelName+' · '+colorName+' · '+matName+' · '+strapName;
+  document.getElementById('previewLabel').textContent=modelName+' · '+colorName+' · '+matName;
+}
+document.querySelectorAll('#colorSwatches .swatch').forEach(s=>{
+  s.addEventListener('click',()=>{
+    document.querySelectorAll('#colorSwatches .swatch').forEach(x=>x.classList.remove('active'));
+    s.classList.add('active');colorName=s.dataset.name;
+    const[bg,border]=colorMap[s.dataset.color]||['#1E1E1E','#C8FF00'];
+    const ring=document.getElementById('previewRing');
+    ring.style.background='radial-gradient(circle at 35% 30%,'+bg+','+s.dataset.color+')';
+    ring.style.borderColor=s.dataset.border||border;
+    ring.style.boxShadow='0 0 40px '+s.dataset.border+'22';
+    updateConfig();
+  });
+});
+document.querySelectorAll('#materialBtns .material-btn').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('#materialBtns .material-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');matName=b.dataset.mat;configMat=+b.dataset.price;updateConfig();});
+});
+document.querySelectorAll('#strapBtns .material-btn').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('#strapBtns .material-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');strapName=b.dataset.strap;configStrap=+b.dataset.price;updateConfig();});
+});
+document.querySelectorAll('#modelBtns .material-btn').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('#modelBtns .material-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');modelName=b.dataset.model;configModel=+b.dataset.price;updateConfig();});
+});
+
+// SIGNUP
+document.getElementById('signupBtn').addEventListener('click',()=>{
+  const val=document.getElementById('emailIn').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){document.getElementById('emailIn').style.borderColor='var(--crimson)';setTimeout(()=>document.getElementById('emailIn').style.borderColor='',2000);return;}
+  document.getElementById('signupWrap').style.display='none';
+  document.getElementById('signupSuccess').style.display='flex';
+});
+
+// SCROLL REVEAL
+const sr=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');sr.unobserve(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.sr').forEach(el=>sr.observe(el));
+</script>
 </body>
 </html>
- 
